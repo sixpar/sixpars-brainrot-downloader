@@ -25,11 +25,21 @@ OR just snatch the ZIP off GitHub n unzip it. Ion care.
 
 ### 🚀 Spin dat bih up
 
+#### Option 1: CPU Only (Default)
 ```sh
 docker compose up -d --build
 ```
 
-KERBLOW 💥 server up. Easy money.
+#### Option 2: GPU Accelerated (NVIDIA)
+```sh
+# Make sure you have NVIDIA drivers and nvidia-docker2 installed
+./deploy.sh
+```
+
+**GPU Setup Requirements:**
+- NVIDIA GPU with proper drivers
+- nvidia-docker2 installed
+- Docker with GPU support
 
 ---
 
@@ -79,6 +89,10 @@ sudo usermod -aG docker $USER
 # To update the app:
 git pull
 sudo docker compose up -d --build
+
+# GPU issues? Check your NVIDIA setup:
+nvidia-smi
+docker run --rm --gpus all nvidia/cuda:11.8-base-ubuntu20.04 nvidia-smi
 ```
 
 ---
